@@ -3,6 +3,7 @@
 Nettoyage et analyse des prix alimentaires sur les marchés du Togo (pandas, matplotlib).
 
 ```bash
+pnpm data:fetch        # dernière version des prix, par l'API
 pnpm data              # nettoyage puis export pour le site
 pnpm notebook          # JupyterLab
 pnpm nx test analysis
