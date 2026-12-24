@@ -15,25 +15,26 @@ beforeAll(() => {
 
 afterEach(cleanup);
 
-test("changer de produit met à jour la phrase principale", async () => {
+test("changer de produit met à jour la liste des marchés", async () => {
   render(<App />);
-  expect(screen.getByText(/Le kilo de maïs coûte en moyenne/)).toBeTruthy();
+  expect(screen.getByRole("heading", { name: "Maïs : les prix par marché" })).toBeTruthy();
   await userEvent.click(screen.getByRole("radio", { name: "Haricot" }));
-  expect(screen.getByText(/Le kilo de haricot coûte en moyenne/)).toBeTruthy();
+  expect(screen.getByRole("heading", { name: "Haricot : les prix par marché" })).toBeTruthy();
 });
 
-test("on compare trois marchés au maximum et on peut en retirer un", async () => {
+test("un clic sur la carte ajoute le marché au graphique, un second clic le retire", async () => {
   render(<App />);
-  await userEvent.selectOptions(screen.getByLabelText("Ajouter un marché"), "Kpalimé");
-  expect(screen.queryByLabelText("Ajouter un marché")).toBeNull();
-  await userEvent.click(screen.getByRole("button", { name: "Retirer Akodésséwa" }));
-  expect(screen.queryByRole("button", { name: "Retirer Akodésséwa" })).toBeNull();
-  expect(screen.getByLabelText("Ajouter un marché")).toBeTruthy();
+  const kpalime = screen.getByRole("button", { name: /^Kpalimé, .* le kilo$/ });
+  await userEvent.click(kpalime);
+  expect(screen.getByRole("button", { name: "Retirer Kpalimé du graphique" })).toBeTruthy();
+  await userEvent.click(kpalime);
+  expect(screen.queryByRole("button", { name: "Retirer Kpalimé du graphique" })).toBeNull();
 });
 
-test("le classement montre tous les marchés sur demande", async () => {
+test("un quatrième marché remplace le dernier", async () => {
   render(<App />);
-  expect(screen.getByText("Les moins chers")).toBeTruthy();
-  await userEvent.click(screen.getByRole("button", { name: /^Voir les \d+ marchés$/ }));
-  expect(screen.getByText("Du moins cher au plus cher")).toBeTruthy();
+  await userEvent.click(screen.getByRole("button", { name: /^Kpalimé, / }));
+  await userEvent.click(screen.getByRole("button", { name: /^Bassar, / }));
+  expect(screen.getAllByRole("button", { name: /^Retirer / })).toHaveLength(3);
+  expect(screen.queryByRole("button", { name: "Retirer Kpalimé du graphique" })).toBeNull();
 });

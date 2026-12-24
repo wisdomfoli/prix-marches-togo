@@ -1,53 +1,36 @@
 @import "tailwindcss";
-@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/figtree";
 
-@theme inline {
-  --font-title: "Bricolage Grotesque Variable", system-ui, sans-serif;
-  --color-surface: var(--surface);
-  --color-ink: var(--ink);
-  --color-muted: var(--muted);
-  --color-line: var(--line);
-  --color-band: var(--band);
-  --color-band-ink: var(--band-ink);
-  --color-bar: var(--bar);
+@theme {
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  --color-field: #eef6ec;
+  --color-land: #cbe4c6;
+  --color-leaf: #17643a;
+  --color-ink: #15301f;
+  --color-muted: #55695b;
+  --color-line: #dbe8d8;
+  --color-maize: #ffd45c;
+  --color-rice: #bfe3f2;
+  --color-beans: #ffc3a6;
+  /* Niveaux de prix sur la carte. */
+  --color-low: #0b8f5a;
+  --color-mid: #f2b705;
+  --color-high: #d9482b;
+  /* Marchés comparés sur le graphique, distincts aussi pour les daltoniens. */
+  --color-series-1: #257de0;
+  --color-series-2: #f47230;
+  --color-series-3: #00b894;
 }
 
-:root {
-  color-scheme: light dark;
-  --surface: #ffffff;
-  --ink: #1d1b16;
-  --muted: #625f57;
-  --line: #e4e2dc;
-  --band: #ffd23f;
-  --band-ink: #1d1b16;
-  --bar: #f2a600;
-  /* Couleurs des trois marchés comparés, distinctes aussi pour les daltoniens. */
-  --series-1: #257de0;
-  --series-2: #f47230;
-  --series-3: #00b894;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --surface: #191919;
-    --ink: #efefef;
-    --muted: #a5a29b;
-    --line: #383838;
-    --band: #2a2410;
-    --band-ink: #ffd95e;
-    --bar: #d28e05;
-    --series-1: #338ced;
-    --series-2: #e76624;
-    --series-3: #00a888;
-  }
-}
+/* Les couleurs sont aussi lues depuis le JavaScript : toutes doivent exister dans le CSS. */
+@source inline("bg-{maize,rice,beans,low,mid,high,series-1,series-2,series-3}");
 
 body {
-  background: var(--surface);
-  color: var(--ink);
+  background: var(--color-field);
+  color: var(--color-ink);
 }
 
 :focus-visible {
-  outline: 2px solid currentColor;
+  outline: 3px solid var(--color-leaf);
   outline-offset: 2px;
 }

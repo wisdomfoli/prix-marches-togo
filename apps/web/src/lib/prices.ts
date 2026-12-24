@@ -4,6 +4,8 @@ export type Market = {
   name: string;
   region: string;
   prefecture: string;
+  lat: number;
+  lon: number;
   /** Un prix par mois, en francs CFA le kilo. */
   prices: number[];
   /** Un caractère par mois : r (relevé), c (relevé corrigé), e (estimé). */
@@ -53,6 +55,18 @@ export function rankMarkets(markets: Market[]): (Market & { yearPrice: number })
     .filter((market) => market.yearPrice !== null)
     .map((market) => ({ ...market, yearPrice: market.yearPrice ?? 0 }))
     .sort((a, b) => a.yearPrice - b.yearPrice);
+}
+
+export type Level = "low" | "mid" | "high";
+
+/** Partage les marchés classés en trois groupes égaux : peu chers, moyens, chers. */
+export function priceLevels(ranked: Market[]): Map<string, Level> {
+  return new Map(
+    ranked.map((market, i) => {
+      const third = Math.floor((i / ranked.length) * 3);
+      return [market.name, (["low", "mid", "high"] as const)[third] ?? "high"];
+    }),
+  );
 }
 
 export type ChartRow = { month: string; average: number } & Record<string, number | string | null>;

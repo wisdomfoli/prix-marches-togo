@@ -5,12 +5,12 @@ type Props = { rows: ChartRow[]; selected: (Market | undefined)[] };
 export function PriceTable({ rows, selected }: Props) {
   return (
     <details className="mt-4">
-      <summary className="cursor-pointer py-2 underline underline-offset-4">
+      <summary className="inline-block cursor-pointer rounded-full bg-field px-4 py-2 font-medium">
         Voir les chiffres en tableau
       </summary>
-      <div className="mt-2 max-h-96 overflow-auto border border-line">
+      <div className="mt-2 max-h-96 overflow-auto rounded-2xl border border-line">
         <table className="w-full text-right tabular-nums">
-          <thead className="sticky top-0 bg-surface">
+          <thead className="sticky top-0 bg-white">
             <tr>
               <th className="px-3 py-2 text-left">Mois</th>
               {selected.map(
