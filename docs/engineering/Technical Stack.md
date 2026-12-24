@@ -12,6 +12,7 @@ Versions vérifiées le 24/12/2026. Les versions JS installées sont figées dan
 | React | 19.3 | Interface |
 | Vite | 8.4 | Serveur de développement et build |
 | Tailwind CSS | 4.3 | Styles |
+| Recharts | 3.11 | Graphique |
 | Python | 3.13 ou plus | Analyse |
 | pandas | 3.1 | Données |
 | matplotlib | 3.11 | Graphiques |
@@ -22,4 +23,5 @@ Versions vérifiées le 24/12/2026. Les versions JS installées sont figées dan
 ## Choix
 
 - Même organisation que mes autres projets : monorepo Nx + pnpm, `apps/` et `packages/`.
-- Pas d'API, de base de données ni de Docker : le tableau de bord lit des fichiers JSON.
+- Pas d'API, de base de données ni de Docker : le tableau de bord lit un fichier JSON versionné, donc il fonctionne sans télécharger les données.
+- Recharts se charge à part, après le texte, pour les connexions lentes.
