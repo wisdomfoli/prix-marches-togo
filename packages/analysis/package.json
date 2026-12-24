@@ -1,0 +1,12 @@
+{
+  "name": "@prix-marches/analysis",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "lint": "../../.venv/bin/ruff check . && ../../.venv/bin/ruff format --check .",
+    "format": "../../.venv/bin/ruff check --fix . && ../../.venv/bin/ruff format .",
+    "test": "../../.venv/bin/pytest -q",
+    "notebook": "../../.venv/bin/jupyter lab notebooks"
+  },
+  "nx": { "tags": ["scope:analysis", "type:lib"] }
+}
