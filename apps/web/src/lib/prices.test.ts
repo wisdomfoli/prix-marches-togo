@@ -1,0 +1,63 @@
+import { expect, test } from "vitest";
+import {
+  chartRows,
+  formatMonth,
+  type Market,
+  months,
+  type Product,
+  priceTicks,
+  products,
+  rankMarkets,
+} from "./prices";
+
+const market = (over: Partial<Market>): Market => ({
+  name: "A",
+  region: "R",
+  prefecture: "P",
+  prices: [100, 110, 120, 130],
+  status: "rrrr",
+  yearPrice: 115,
+  ...over,
+});
+
+test("les données exportées ont un prix et un statut par mois", () => {
+  for (const product of products) {
+    expect(product.average).toHaveLength(months.length);
+    for (const { prices, status } of product.markets) {
+      expect(prices).toHaveLength(months.length);
+      expect(status).toMatch(new RegExp(`^[rce]{${months.length}}$`));
+    }
+  }
+});
+
+test("formatMonth écrit le mois en français", () => {
+  expect(formatMonth("2026-10")).toBe("octobre 2026");
+});
+
+test("priceTicks donne des graduations rondes au-dessus du prix le plus haut", () => {
+  expect(priceTicks([{ month: "2026-10", average: 158, solid0: 415, dashed0: null }])).toEqual([
+    0, 100, 200, 300, 400, 500,
+  ]);
+});
+
+test("rankMarkets trie par prix et écarte les marchés sans prix récent", () => {
+  const ranked = rankMarkets([
+    market({ name: "cher", yearPrice: 300 }),
+    market({ name: "ancien", yearPrice: null }),
+    market({ name: "bas", yearPrice: 100 }),
+  ]);
+  expect(ranked.map((item) => item.name)).toEqual(["bas", "cher"]);
+});
+
+test("chartRows sépare les prix relevés des prix estimés et relie les deux courbes", () => {
+  const product: Product = {
+    id: "p",
+    label: "P",
+    average: [1, 2, 3, 4],
+    yearlyChange: 0,
+    markets: [],
+  };
+  const rows = chartRows(product, [market({ status: "rrer" })], 0).slice(0, 4);
+  expect(rows.map((row) => row.solid0)).toEqual([100, 110, null, 130]);
+  expect(rows.map((row) => row.dashed0)).toEqual([null, 110, 120, 130]);
+});
