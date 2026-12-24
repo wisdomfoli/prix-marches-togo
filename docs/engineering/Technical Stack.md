@@ -24,4 +24,6 @@ Versions vérifiées le 24/12/2026. Les versions JS installées sont figées dan
 
 - Même organisation que mes autres projets : monorepo Nx + pnpm, `apps/` et `packages/`.
 - Pas d'API, de base de données ni de Docker : le tableau de bord lit un fichier JSON versionné, donc il fonctionne sans télécharger les données.
+- Site publié sur GitHub Pages à chaque fusion dans `main` (`.github/workflows/deploy.yml`).
+- Contour du Togo : Natural Earth, domaine public, simplifié dans `apps/web/src/lib/togo.ts`.
 - Recharts se charge à part, après le texte, pour les connexions lentes.
