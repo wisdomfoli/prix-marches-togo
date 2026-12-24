@@ -13,6 +13,7 @@
     "typecheck": "NX_ISOLATE_PLUGINS=false nx run-many -t typecheck",
     "test": "NX_ISOLATE_PLUGINS=false nx run-many -t test",
     "py:setup": ".venv/bin/python -V >/dev/null 2>&1 || python3 -m venv .venv; .venv/bin/pip install -e 'packages/analysis[dev]'",
+    "data": "pnpm --filter @prix-marches/analysis data",
     "notebook": "pnpm --filter @prix-marches/analysis notebook"
   },
   "devDependencies": {

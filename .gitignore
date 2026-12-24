@@ -26,7 +26,6 @@ __pycache__
 # Données : à télécharger soi-même (voir packages/analysis/data/README.md)
 packages/analysis/data/raw/*
 packages/analysis/data/processed/*
-packages/analysis/results/*
 !packages/analysis/**/.gitkeep
 
 # IDE
