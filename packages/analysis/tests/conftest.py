@@ -21,6 +21,7 @@ def raw() -> pd.DataFrame:
             price = base * (2 if recent else 1)
             surveyed = name == "ALPHA" or (name == "Beta" and not recent)
             row = {"mkt_name": name, "adm1_name": "R", "adm2_name": "P", "price_date": date}
+            row |= {"lat": 8.5, "lon": 1.0}
             for code in PRODUCTS:
                 row[code] = price if surveyed else None
                 row[f"c_{code}"] = price

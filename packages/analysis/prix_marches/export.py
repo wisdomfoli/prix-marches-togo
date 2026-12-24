@@ -27,6 +27,8 @@ def build(prices: pd.DataFrame) -> dict:
                 "name": name,
                 "region": group["region"].iloc[0],
                 "prefecture": group["prefecture"].iloc[0],
+                "lat": float(group["lat"].iloc[0]),
+                "lon": float(group["lon"].iloc[0]),
                 "prices": to_francs(group["price"]),
                 # Un caractère par mois : r (relevé), c (corrigé), e (estimé).
                 "status": "".join(group["status"].map(STATUS_CODES)),
