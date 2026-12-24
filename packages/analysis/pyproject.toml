@@ -1,0 +1,36 @@
+[project]
+name = "prix-marches-analysis"
+version = "0.1.0"
+description = "Nettoyage et analyse des prix alimentaires sur les marchés du Togo"
+requires-python = ">=3.13"
+dependencies = [
+  "pandas>=3.1.2",
+  "matplotlib>=3.11.2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "jupyterlab>=4.7.0",
+  "pip-audit>=2.10.1",
+  "pytest>=9.2.0",
+  "ruff>=0.17.8",
+]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["prix_marches"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+extend-select = ["I", "B", "UP", "PD"]
+
+[tool.ruff.lint.per-file-ignores]
+"notebooks/*.ipynb" = ["F401"] # imports préparés avant d'être utilisés
