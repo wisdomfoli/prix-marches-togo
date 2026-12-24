@@ -1,1 +1,36 @@
 @import "tailwindcss";
+@import "@fontsource-variable/figtree";
+
+@theme {
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  --color-field: #eef6ec;
+  --color-land: #cbe4c6;
+  --color-leaf: #17643a;
+  --color-ink: #15301f;
+  --color-muted: #55695b;
+  --color-line: #dbe8d8;
+  --color-maize: #ffd45c;
+  --color-rice: #bfe3f2;
+  --color-beans: #ffc3a6;
+  /* Niveaux de prix sur la carte. */
+  --color-low: #0b8f5a;
+  --color-mid: #f2b705;
+  --color-high: #d9482b;
+  /* Marchés comparés sur le graphique, distincts aussi pour les daltoniens. */
+  --color-series-1: #257de0;
+  --color-series-2: #f47230;
+  --color-series-3: #00b894;
+}
+
+/* Les couleurs sont aussi lues depuis le JavaScript : toutes doivent exister dans le CSS. */
+@source inline("bg-{maize,rice,beans,low,mid,high,series-1,series-2,series-3}");
+
+body {
+  background: var(--color-field);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-leaf);
+  outline-offset: 2px;
+}

@@ -14,6 +14,7 @@
       "!**/*.svg",
       "!**/.venv",
       "!packages/analysis",
+      "!apps/web/src/data",
       "!**/*.md"
     ]
   },
