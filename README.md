@@ -6,9 +6,11 @@ Où le maïs, le riz local et le haricot sont-ils les moins chers au Togo ? Comm
 
 > Première semaine de mon apprentissage de l'IA/ML en public.
 
-![Prix moyen du maïs, du riz local et du haricot depuis 2015](docs/images/evolution.png)
+![Le tableau de bord : prix par produit, carte des marchés et classement](docs/images/site.png)
 
 ## Résultats
+
+![Prix moyen du maïs, du riz local et du haricot depuis 2015](docs/images/evolution.png)
 
 - **Octobre 2026, sur un an :** maïs -43 %, haricot -47 %, riz local -12 %. L'année 2025 était très chère.
 - **D'un marché à l'autre :** sur 12 mois, le maïs va de 131 F le kilo à Agbonou à 234 F à Zogbegan. Les moyennes par région sont proches.
