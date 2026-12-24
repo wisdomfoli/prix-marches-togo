@@ -22,6 +22,8 @@ export type Product = {
   markets: Market[];
 };
 
+/** Date de la version publiée par la Banque mondiale. */
+export const version: string = data.version;
 export const months: string[] = data.months;
 export const products: Product[] = data.products;
 
@@ -34,6 +36,12 @@ const monthFormat = new Intl.DateTimeFormat("fr-FR", {
 /** « 2026-10 » devient « octobre 2026 ». */
 export function formatMonth(month: string): string {
   return monthFormat.format(new Date(`${month}-01T00:00:00Z`));
+}
+
+/** « d'octobre 2026 », « de novembre 2026 ». */
+export function ofMonth(month: string): string {
+  const text = formatMonth(month);
+  return /^[ao]/.test(text) ? `d'${text}` : `de ${text}`;
 }
 
 export function formatPrice(price: number): string {

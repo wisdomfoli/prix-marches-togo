@@ -6,12 +6,13 @@ import { PriceTable } from "./components/price-table";
 import { ProductTiles } from "./components/product-tiles";
 import {
   chartRows,
-  formatMonth,
   months,
+  ofMonth,
   type Product,
   priceLevels,
   products,
   rankMarkets,
+  version,
 } from "./lib/prices";
 
 // Recharts est lourd : il se charge après le reste, pour les connexions lentes.
@@ -55,7 +56,7 @@ export function App() {
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-muted">
           Compare le maïs, le riz local et le haricot sur une quarantaine de marchés. Les derniers
-          prix datent d'{formatMonth(months.at(-1) ?? "")}.
+          prix datent {ofMonth(months.at(-1) ?? "")}.
         </p>
       </header>
 
@@ -144,7 +145,7 @@ export function App() {
         </div>
         <p className="mt-6 text-sm">
           Source : Andrée, B. P. J. (2021). Monthly food price estimates by product and market,
-          version 2026-12-14. Banque mondiale.{" "}
+          version {version}. Banque mondiale.{" "}
           <a className="underline" href={DATASET} target="_blank" rel="noreferrer">
             Jeu de données
           </a>
