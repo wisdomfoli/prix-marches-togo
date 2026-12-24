@@ -8,8 +8,15 @@
   },
   "targetDefaults": {
     "build": { "dependsOn": ["^build"], "cache": true },
-    "lint": { "cache": true },
+    "lint": { "cache": true, "inputs": ["default", "{workspaceRoot}/biome.json"] },
     "test": { "cache": true },
-    "typecheck": { "cache": true }
+    "typecheck": {
+      "cache": true,
+      "inputs": [
+        "default",
+        "{workspaceRoot}/tsconfig.base.json",
+        "{workspaceRoot}/packages/config/**/*"
+      ]
+    }
   }
 }
