@@ -1,10 +1,12 @@
 # Données
 
-Les fichiers de données ne sont pas versionnés. Pour les récupérer :
+Les fichiers de données ne sont pas versionnés. Pour récupérer la dernière version par l'[API de la Banque mondiale](https://microdata.worldbank.org/catalog/4483/data-api) :
 
-1. Ouvrir la page [Get Microdata du jeu Togo](https://microdata.worldbank.org/catalog/8676/get-microdata) et accepter les conditions d'utilisation.
-2. Télécharger le fichier de données.
-3. Le placer dans `data/raw/`, sans le modifier.
+```bash
+pnpm data:fetch
+```
+
+Le fichier obtenu ne contient que les colonnes utilisées par le projet. Le fichier complet (102 colonnes) est sur la page [Get Microdata du jeu Togo](https://microdata.worldbank.org/catalog/8676/get-microdata), à placer dans `data/raw/` sans le modifier.
 
 Les fichiers nettoyés sont écrits dans `data/processed/`.
 

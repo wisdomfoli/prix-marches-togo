@@ -4,6 +4,7 @@ import {
   formatMonth,
   type Market,
   months,
+  ofMonth,
   type Product,
   priceLevels,
   priceTicks,
@@ -76,4 +77,9 @@ test("priceLevels fait trois groupes égaux", () => {
     "high",
     "high",
   ]);
+});
+
+test("ofMonth fait l'élision devant une voyelle", () => {
+  expect(ofMonth("2026-10")).toBe("d'octobre 2026");
+  expect(ofMonth("2026-11")).toBe("de novembre 2026");
 });

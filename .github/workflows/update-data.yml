@@ -1,0 +1,59 @@
+name: Mise à jour des prix
+
+on:
+  schedule:
+    - cron: "17 5 * * 1" # chaque lundi à 5 h 17, heure de Lomé
+  workflow_dispatch:
+
+concurrency:
+  group: update-data
+
+permissions:
+  contents: write # pousser la branche
+  pull-requests: write # ouvrir la PR
+  actions: write # lancer la CI sur la branche
+
+env:
+  BRANCH: data/mise-a-jour
+
+jobs:
+  update:
+    name: Chercher de nouveaux prix
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Récupérer et préparer les prix
+        run: |
+          pip install -e packages/analysis
+          python -m prix_marches.fetch
+          python -m prix_marches.clean
+          python -m prix_marches.export
+
+      - name: Ouvrir une PR si les prix ont changé
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- apps/web/src/data; then
+            echo "Aucun nouveau prix."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git commit -m "chore(data): met à jour les prix" -- apps/web/src/data
+          git push --force origin "$BRANCH"
+          # Une PR ouverte par une action ne lance pas la CI toute seule.
+          gh workflow run ci.yml --ref "$BRANCH"
+          if [ -z "$(gh pr list --head "$BRANCH" --json number --jq '.[].number')" ]; then
+            gh pr create --base main --head "$BRANCH" \
+              --title "chore(data): met à jour les prix" \
+              --body "Nouvelle version des données de la Banque mondiale. Vérifie les prix sur le site en local avant de fusionner : la fusion met le site en ligne."
+          fi

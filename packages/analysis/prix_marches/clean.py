@@ -1,5 +1,7 @@
 """Nettoyage : du fichier de la Banque mondiale à une ligne par marché, produit et mois."""
 
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -12,12 +14,16 @@ PRODUCTS = {"maize": "Maïs", "rice": "Riz local", "beans": "Haricot"}
 TOLERANCE = 0.01
 
 
-def read_raw() -> pd.DataFrame:
-    """Lit la version la plus récente du fichier (la date est à la fin du nom)."""
+def latest_file() -> Path:
+    """Fichier le plus récent : son nom se termine par la date de version."""
     files = sorted(RAW_DIR.glob("TGO_RTFP_mkt_*.csv"))
     if not files:
         raise FileNotFoundError(f"Aucun fichier dans {RAW_DIR}. Voir data/README.md.")
-    return pd.read_csv(files[-1], parse_dates=["price_date"])
+    return files[-1]
+
+
+def read_raw() -> pd.DataFrame:
+    return pd.read_csv(latest_file(), parse_dates=["price_date"])
 
 
 def clean(raw: pd.DataFrame) -> pd.DataFrame:

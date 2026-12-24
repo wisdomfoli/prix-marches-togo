@@ -5,13 +5,13 @@ import json
 import pandas as pd
 
 from prix_marches.analyze import monthly_average, ranking, tracked_markets, yearly_change
-from prix_marches.clean import PRODUCTS
+from prix_marches.clean import PRODUCTS, latest_file
 from prix_marches.paths import PROCESSED_FILE, WEB_DATA_FILE
 
 STATUS_CODES = {"surveyed": "r", "adjusted": "c", "estimated": "e"}
 
 
-def build(prices: pd.DataFrame) -> dict:
+def build(prices: pd.DataFrame, version: str) -> dict:
     """Prépare les données du site, avec des prix arrondis au franc."""
     tracked = tracked_markets(prices)
     average = monthly_average(tracked)
@@ -45,7 +45,8 @@ def build(prices: pd.DataFrame) -> dict:
                 "markets": markets,
             }
         )
-    return {"months": average.index.strftime("%Y-%m").tolist(), "products": products}
+    months = average.index.strftime("%Y-%m").tolist()
+    return {"version": version, "months": months, "products": products}
 
 
 def to_francs(values: pd.Series) -> list[int]:
@@ -53,7 +54,8 @@ def to_francs(values: pd.Series) -> list[int]:
 
 
 def main() -> None:
-    data = build(pd.read_csv(PROCESSED_FILE, parse_dates=["date"]))
+    version = latest_file().stem.split("_")[-1]
+    data = build(pd.read_csv(PROCESSED_FILE, parse_dates=["date"]), version)
     WEB_DATA_FILE.parent.mkdir(exist_ok=True)
     WEB_DATA_FILE.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n")
     print(f"{WEB_DATA_FILE.stat().st_size // 1000} Ko écrits dans {WEB_DATA_FILE}")

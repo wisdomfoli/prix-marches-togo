@@ -36,16 +36,19 @@ pnpm py:setup     # Python
 pnpm dev:web      # tableau de bord, prêt à l'emploi
 ```
 
-Pour refaire l'analyse, télécharge d'abord les données, puis :
+Pour refaire l'analyse :
 
 ```bash
+pnpm data:fetch   # télécharge les prix du Togo
 pnpm data         # nettoie les données et met à jour le tableau de bord
 pnpm notebook     # analyses (JupyterLab)
 ```
 
 ## Données
 
-[Real Time Food Prices, Togo](https://microdata.worldbank.org/catalog/8676), Banque mondiale : estimations mensuelles des prix par produit et par marché, sur 120 marchés, depuis 2007. Téléchargement et citation : [packages/analysis/data](packages/analysis/data/README.md).
+[Real Time Food Prices, Togo](https://microdata.worldbank.org/catalog/8676), Banque mondiale : estimations mensuelles des prix par produit et par marché, sur 120 marchés, depuis 2007. Citation : [packages/analysis/data](packages/analysis/data/README.md).
+
+Chaque lundi, une action GitHub cherche une nouvelle version. Si les prix ont changé, elle ouvre une PR ; la fusionner met le site à jour.
 
 ## Structure
 

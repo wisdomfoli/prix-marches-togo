@@ -6,6 +6,7 @@
     "lint": "../../.venv/bin/ruff check . && ../../.venv/bin/ruff format --check .",
     "format": "../../.venv/bin/ruff check --fix . && ../../.venv/bin/ruff format .",
     "test": "../../.venv/bin/pytest -q",
+    "data:fetch": "../../.venv/bin/python -m prix_marches.fetch",
     "data": "../../.venv/bin/python -m prix_marches.clean && ../../.venv/bin/python -m prix_marches.export",
     "notebook": "../../.venv/bin/jupyter lab notebooks"
   },
