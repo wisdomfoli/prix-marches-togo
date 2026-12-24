@@ -1,0 +1,24 @@
+{
+  "name": "prix-marches-togo",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:web": "nx serve web",
+    "build": "NX_ISOLATE_PLUGINS=false nx run-many -t build",
+    "lint": "NX_ISOLATE_PLUGINS=false nx run-many -t lint",
+    "typecheck": "NX_ISOLATE_PLUGINS=false nx run-many -t typecheck",
+    "test": "NX_ISOLATE_PLUGINS=false nx run-many -t test",
+    "py:setup": ".venv/bin/python -V >/dev/null 2>&1 || python3 -m venv .venv; .venv/bin/pip install -e 'packages/analysis[dev]'",
+    "notebook": "pnpm --filter @prix-marches/analysis notebook"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "nx": "^24.1.1",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

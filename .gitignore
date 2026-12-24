@@ -1,0 +1,49 @@
+# Dependencies
+node_modules
+.pnpm-store
+
+# Builds
+dist
+build
+.tmp
+coverage
+tmp
+
+# Env
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Python
+.venv
+.ruff_cache
+__pycache__
+*.egg-info
+.pytest_cache
+.ipynb_checkpoints
+
+# Données : à télécharger soi-même (voir packages/analysis/data/README.md)
+packages/analysis/data/raw/*
+packages/analysis/data/processed/*
+packages/analysis/results/*
+!packages/analysis/**/.gitkeep
+
+# IDE
+.idea
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+
+# Logs
+*.log
+
+# Nx
+.nx/cache
+.nx/workspace-data
+.nx/polygraph
+
+# Misc
+*.tsbuildinfo
+.claude/worktrees
+.claude/settings.local.json
