@@ -5,6 +5,7 @@ import {
   type Market,
   months,
   type Product,
+  priceLevels,
   priceTicks,
   products,
   rankMarkets,
@@ -14,6 +15,8 @@ const market = (over: Partial<Market>): Market => ({
   name: "A",
   region: "R",
   prefecture: "P",
+  lat: 8,
+  lon: 1,
   prices: [100, 110, 120, 130],
   status: "rrrr",
   yearPrice: 115,
@@ -60,4 +63,17 @@ test("chartRows sépare les prix relevés des prix estimés et relie les deux co
   const rows = chartRows(product, [market({ status: "rrer" })], 0).slice(0, 4);
   expect(rows.map((row) => row.solid0)).toEqual([100, 110, null, 130]);
   expect(rows.map((row) => row.dashed0)).toEqual([null, 110, 120, 130]);
+});
+
+test("priceLevels fait trois groupes égaux", () => {
+  const names = ["a", "b", "c", "d", "e", "f"];
+  const levels = priceLevels(names.map((name) => market({ name })));
+  expect(names.map((name) => levels.get(name))).toEqual([
+    "low",
+    "low",
+    "mid",
+    "mid",
+    "high",
+    "high",
+  ]);
 });
