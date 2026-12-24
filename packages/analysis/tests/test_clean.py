@@ -1,4 +1,4 @@
-from prix_marches.clean import PRODUCTS, clean
+from prix_marches.clean import PRODUCTS, clean, tidy_name
 
 
 def test_one_row_per_market_product_and_month(prices):
@@ -23,3 +23,9 @@ def test_corrected_survey_is_flagged_and_published_price_is_kept(raw):
     assert first["status"] == "adjusted"
     assert first["survey"] == 300
     assert first["price"] == 100
+
+
+def test_tidy_name():
+    assert tidy_name("TCHAMBA") == "Tchamba"
+    assert tidy_name("Dapaong centre") == "Dapaong"
+    assert tidy_name("Agoè Assiyéyé") == "Agoè Assiyéyé"

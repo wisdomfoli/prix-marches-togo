@@ -34,6 +34,8 @@ def clean(raw: pd.DataFrame) -> pd.DataFrame:
             "market": raw["mkt_name"].map(tidy_name),
             "region": raw["adm1_name"],
             "prefecture": raw["adm2_name"],
+            "lat": raw["lat"],
+            "lon": raw["lon"],
             "date": raw["price_date"],
         }
     )
@@ -53,7 +55,8 @@ def clean(raw: pd.DataFrame) -> pd.DataFrame:
 
 
 def tidy_name(name: str) -> str:
-    """« TCHAMBA » devient « Tchamba ». Les autres noms ne changent pas."""
+    """« TCHAMBA » devient « Tchamba » et « Dapaong centre » devient « Dapaong »."""
+    name = name.removesuffix(" centre")
     return name.title() if name.isupper() else name
 
 
