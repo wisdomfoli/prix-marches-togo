@@ -11,6 +11,7 @@ Monorepo Nx + pnpm : analyse en Python (pandas), tableau de bord React (Vite).
 pnpm install      # dépendances JS
 pnpm py:setup     # .venv Python à la racine
 
+pnpm data         # nettoie les données et exporte le JSON du site
 pnpm notebook     # JupyterLab
 pnpm dev:web      # tableau de bord sur 3000
 
