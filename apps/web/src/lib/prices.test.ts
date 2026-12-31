@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 import {
   chartRows,
   formatMonth,
+  formatPrice,
   type Market,
   months,
   ofMonth,
@@ -36,6 +37,11 @@ test("les données exportées ont un prix et un statut par mois", () => {
 
 test("formatMonth écrit le mois en français", () => {
   expect(formatMonth("2026-10")).toBe("octobre 2026");
+});
+
+test("formatPrice sépare les milliers et ajoute F", () => {
+  expect(formatPrice(158)).toBe("158\u00a0F");
+  expect(formatPrice(1234)).toBe("1\u202f234\u00a0F");
 });
 
 test("priceTicks donne des graduations rondes au-dessus du prix le plus haut", () => {
